@@ -32,12 +32,12 @@ func ConvertKeyFile(inputPath, outputPath string) error {
 	if IsCorrectFormat(string(data)) {
 		// Create output directory if needed
 		outputDir := filepath.Dir(outputPath)
-		if err := os.MkdirAll(outputDir, 0755); err != nil {
+		if err := os.MkdirAll(outputDir, 0o755); err != nil {
 			return fmt.Errorf("failed to create output directory: %w", err)
 		}
 
 		// Just copy the file as is
-		if err := os.WriteFile(outputPath, data, 0600); err != nil {
+		if err := os.WriteFile(outputPath, data, 0o600); err != nil {
 			return fmt.Errorf("failed to write output file: %w", err)
 		}
 
@@ -86,12 +86,12 @@ func ConvertKeyFile(inputPath, outputPath string) error {
 
 	// Create output directory if needed
 	outputDir := filepath.Dir(outputPath)
-	if err := os.MkdirAll(outputDir, 0755); err != nil {
+	if err := os.MkdirAll(outputDir, 0o755); err != nil {
 		return fmt.Errorf("failed to create output directory: %w", err)
 	}
 
 	// Write formatted output to file
-	if err := os.WriteFile(outputPath, []byte(formattedOutput), 0600); err != nil {
+	if err := os.WriteFile(outputPath, []byte(formattedOutput), 0o600); err != nil {
 		return fmt.Errorf("failed to write output file: %w", err)
 	}
 
@@ -154,7 +154,7 @@ func FormatKeysFile(inputPath, outputPath string) error {
 	if IsCorrectFormat(string(data)) {
 		// Already in the correct format, just copy
 		if inputPath != outputPath {
-			if err := os.WriteFile(outputPath, data, 0600); err != nil {
+			if err := os.WriteFile(outputPath, data, 0o600); err != nil {
 				return fmt.Errorf("failed to write output file: %w", err)
 			}
 		}
@@ -189,12 +189,12 @@ func FormatKeysFile(inputPath, outputPath string) error {
 
 	// Create output directory if needed
 	outputDir := filepath.Dir(outputPath)
-	if err := os.MkdirAll(outputDir, 0755); err != nil {
+	if err := os.MkdirAll(outputDir, 0o755); err != nil {
 		return fmt.Errorf("failed to create output directory: %w", err)
 	}
 
 	// Write to output file
-	if err := os.WriteFile(outputPath, []byte(formattedOutput), 0600); err != nil {
+	if err := os.WriteFile(outputPath, []byte(formattedOutput), 0o600); err != nil {
 		return fmt.Errorf("failed to write output file: %w", err)
 	}
 
